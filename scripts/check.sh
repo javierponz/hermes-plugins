@@ -12,8 +12,8 @@ for s in sites:
     for f in ("hosts", "nginx.conf", "Dockerfile", "index.html", "robots.txt"):
         assert (d / f).is_file(), f"{s}: missing {f}"
     html = (d / "index.html").read_text()
-    for must in (f"https://github.com/ponzgpt/{s}", "https://hermes-agent.nousresearch.com", "Not affiliated with Nous Research",
-                 f"hermes plugins install ponzgpt/{s} --enable"):
+    for must in (f"https://github.com/javierponz/{s}", "https://hermes-agent.nousresearch.com", "Not affiliated with Nous Research",
+                 f"hermes plugins install javierponz/{s} --enable"):
         assert must in html, f"{s}: missing {must!r}"
     assert "—" not in html, f"{s}: em dash"
     for src in re.findall(r'<(?:img|script|link)[^>]+(?:src|href)="([^"]+)"', html):
